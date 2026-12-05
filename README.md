@@ -1,5 +1,19 @@
 # Career-Ops
 
+**AI-assisted job search workflows, tailored CV generation, and a local application pipeline.**
+
+> **About this repository:** This is Hamza Dazia's fork of [Career-Ops](https://github.com/career-ops-hq/career-ops), originally created by Santiago Fernández de Valderrama. The original author story, case study, and results below describe the upstream project.
+
+[Quick start](#quick-start) · [Usage](#usage) · [Dashboard](#dashboard-tui) · [Setup guide](docs/SETUP.md) · [Customization](docs/CUSTOMIZATION.md) · [Architecture](docs/ARCHITECTURE.md)
+
+## Before you start
+
+- Install an authenticated Claude Code CLI, or use the included OpenCode command integration.
+- Use Node.js 18+ for the JavaScript utilities; install Chromium through Playwright for PDF generation.
+- Create your profile, portal configuration, and `cv.md` before running `npm run doctor`.
+- Keep your CV and personal outputs local. The current `.gitignore` covers several generated paths and config files, but does **not** ignore root `cv.md` or `article-digest.md`; add local exclusions before storing personal information.
+
+
 [English](README.md) | [Español](README.es.md)
 
 <p align="center">
@@ -73,19 +87,19 @@ Built by someone who used it to evaluate 740+ job offers, generate 100+ tailored
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/santifer/career-ops.git
+git clone https://github.com/HamzaDazIA/career-ops.git
 cd career-ops && npm install
 npx playwright install chromium   # Required for PDF generation
 
-# 2. Check setup
-npm run doctor                     # Validates all prerequisites
-
-# 3. Configure
+# 2. Configure
 cp config/profile.example.yml config/profile.yml  # Edit with your details
 cp templates/portals.example.yml portals.yml       # Customize companies
 
-# 4. Add your CV
+# 3. Add your CV
 # Create cv.md in the project root with your CV in markdown
+
+# 4. Check setup after creating your configuration and CV
+npm run doctor                     # Reports missing prerequisites and files
 
 # 5. Personalize with Claude
 claude   # Open Claude Code in this directory
@@ -224,7 +238,7 @@ career-ops/
 
 - **[cv-santiago](https://github.com/santifer/cv-santiago)** -- The portfolio website (santifer.io) with AI chatbot, LLMOps dashboard, and case studies. If you need a portfolio to showcase alongside your job search, fork it and make it yours.
 
-## About the Author
+## About the Original Author
 
 I'm Santiago -- Head of Applied AI, former founder (built and sold a business that still runs with my name on it). I built career-ops to manage my own job search. It worked: I used it to land my current role.
 
@@ -253,9 +267,11 @@ My portfolio and other open source projects → [santifer.io](https://santifer.i
 
 See [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md) for full details. This software is provided under the [MIT License](LICENSE) "as is", without warranty of any kind.
 
-## License
+## License and attribution
 
-MIT
+[MIT License](LICENSE), copyright Santiago Fernández de Valderrama. See [CITATION.cff](CITATION.cff) for the original project metadata.
+
+This fork retains the upstream attribution. No independent job-search results are claimed for this fork.
 
 ## Let's Connect
 
